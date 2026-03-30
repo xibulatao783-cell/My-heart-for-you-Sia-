@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biu Heart Animation</title>
+    <style>
+        /* CSS SECTION: Dito ang kulay at galaw */
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #A2D2FF; /* Baby Blue Background */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            background: white;
+            padding: 50px;
+            border-radius: 40px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            text-align: center;
+            position: relative;
+            width: 320px;
+            z-index: 10;
+        }
+
+        /* Heart Container para sa malaking puso */
+        #heart-field {
+            position: relative;
+            height: 180px;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        /* Ang maliliit na puso */
+        .heart-particle {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: #FF85A1;
+            transform: rotate(45deg);
+            animation: float 3s infinite ease-in-out;
+        }
+
+        .heart-particle::before,
+        .heart-particle::after {
+            content: '';
+            width: 12px;
+            height: 12px;
+            background: #FF85A1;
+            border-radius: 50%;
+            position: absolute;
+        }
+        .heart-particle::before { top: -6px; left: 0; }
+        .heart-particle::after { left: -6px; top: 0; }
+
+        @keyframes float {
+            0%, 100% { transform: rotate(45deg) translate(0, 0); opacity: 0.8; }
+            50% { transform: rotate(45deg) translate(-10px, -10px); opacity: 1; }
+        }
+
+        .character-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .character-img {
+            width: 120px;
+            /* Placeholder para sa cute character */
+            filter: drop-shadow(2px 2px 5px rgba(0,0,0,0.1));
+        }
+
+        .message {
+            color: #FF85A1;
+            font-size: 24px;
+            font-weight: bold;
+            margin: 0;
+            letter-spacing: 1px;
+        }
+
+        .biu-text {
+            position: absolute;
+            font-weight: bold;
+            color: #FF85A1;
+            font-size: 14px;
+            animation: biuFly 1.5s forwards;
+            pointer-events: none;
+        }
+
+        @keyframes biuFly {
+            0% { transform: translate(0, 0); opacity: 1; }
+            100% { transform: translate(30px, -50px); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Area kung saan mabubuo ang puso -->
+        <div id="heart-field"></div>
+
+        <div class="character-box">
+            <!-- Cute character image -->
+            <img src="https://media.giphy.com" class="character-img" alt="cute character">
+            <p class="message">I Love You</p>
+        </div>
+    </div>
+
+    <script>
+        /* JAVASCRIPT SECTION: Logic para sa "Biu" at Heart Shape */
+        const field = document.getElementById('heart-field');
+
+        // Function para i-plot ang mga puso sa hugis ng Heart
+        function createBigHeart() {
+            const totalParticles = 80;
+            for (let i = 0; i < totalParticles; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart-particle');
+
+                // Parametric Heart Equation
+                const t = (i / totalParticles) * 2 * Math.PI;
+                const x = 16 * Math.pow(Math.sin(t), 3);
+                const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+
+                // I-center sa container
+                heart.style.left = `calc(50% + ${x * 6}px)`;
+                heart.style.top = `calc(50% + ${y * 6}px)`;
+                
+                // Random delay para hindi sabay-sabay ang galaw
+                heart.style.animationDelay = Math.random() * 2 + 's';
+                
+                field.appendChild(heart);
+            }
+        }
+
+        // Function para sa "biu" animation tuwing iki-click
+        document.addEventListener('click', (e) => {
+            const biu = document.createElement('span');
+            biu.innerText = 'biu~';
+            biu.className = 'biu-text';
+            biu.style.left = e.pageX + 'px';
+            biu.style.top = e.pageY + 'px';
+            document.body.appendChild(biu);
+
+            setTimeout(() => {
+                biu.remove();
+            }, 1500);
+        });
+
+        // Pag-load ng page, gawin ang puso
+        createBigHeart();
+    </script>
+</body>
+</html>
